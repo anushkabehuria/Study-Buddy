@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic information about the webpage -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Buddy</title>
+
+    <!-- Connect the CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <header class="topbar">
+
+        <!-- Website logo -->
+        <a class="logo" href="#home">✿ Study Buddy</a>
+
+        <!-- Navigation links -->
+        <nav aria-label="Main navigation">
+            <a href="#dashboard">Home</a>
+            <a href="#todo">To-do</a>
+            <a href="#timer">Timer</a>
+            <a href="#planner">Planner</a>
+            <a href="#goals">Daily goals</a>
+            <a href="#motivation">Motivation</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main content of the website -->
+    <main id="home">
+
+        <!-- Welcome section -->
+        <section class="welcome">
+
+            <p class="kicker">A little progress adds up</p>
+
+            <h1>Make today a good study day 🌷</h1>
+
+            <p>Take a breath, pick one thing, and begin.</p>
+
+        </section>
+
+
+        <!-- Dashboard section -->
+        <section id="dashboard" class="section">
+
+            <div class="section-title">
+                <p class="kicker">YOUR DAY</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <!-- Dashboard summary cards -->
+            <div class="stats">
+
+                <!-- Total study time -->
+                <article class="card stat">
+                    <span>📚 Study time</span>
+                    <strong id="study-hours">0 min</strong>
+                    <small>Today's completed timers</small>
+                </article>
+
+                <!-- Completed tasks -->
+                <article class="card stat">
+                    <span>✅ Tasks done</span>
+                    <strong id="task-count">0</strong>
+                    <small>From your to-do list</small>
+                </article>
+
+            </div>
+
+            <!-- Daily progress bar -->
+            <article class="card progress-card">
+
+                <div class="row">
+                    <h3>Daily progress</h3>
+                    <span id="daily-label">0%</span>
+                </div>
+
+                <div class="progress">
+                    <div id="daily-progress"></div>
+                </div>
+
+                <p>Progress toward your daily study goal</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- To-do list section -->
+        <section id="todo" class="section">
+
+            <div class="section-title">
+                <p class="kicker">SMALL STEPS</p>
+                <h2>To-do list</h2>
+            </div>
+
+            <article class="card">
+
+                <!-- Form for adding a new task -->
+                <form id="task-form" class="add-form">
+
+                    <label class="sr-only" for="task-input">
+                        New task
+                    </label>
+
+                    <input
+                        id="task-input"
+                        placeholder="What do you need to do?"
+                        required
+                    >
+
+                    <button class="button" type="submit">
+                        Add task
+                    </button>
+
+                </form>
+
+                <!-- Tasks will appear here -->
+                <ul id="task-list" class="item-list"></ul>
+
+            </article>
+
+        </section>
+
+
+        <!-- Pomodoro timer section -->
+        <section id="timer" class="section">
+
+            <div class="section-title">
+                <p class="kicker">FOCUS TIME</p>
+                <h2>Pomodoro timer</h2>
+            </div>
+
+            <article class="card timer-card">
+
+                <p>One focused session</p>
+
+                <!-- Timer display -->
+                <div id="timer-display" class="timer-display">
+                    25:00
+                </div>
+
+                <!-- Timer control buttons -->
+                <div class="timer-buttons">
+
+                    <button id="start-timer" class="button">
+                        Start
+                    </button>
+
+                    <button id="pause-timer" class="button soft">
+                        Pause
+                    </button>
+
+                    <button id="reset-timer" class="button soft">
+                        Reset
+                    </button>
+
+                </div>
+
+                <small id="timer-message">
+                    Ready when you are 🌼
+                </small>
+
+            </article>
+
+        </section>
+
+
+        <!-- Study planner section -->
+        <section id="planner" class="section">
+
+            <div class="section-title">
+                <p class="kicker">PLAN AHEAD</p>
+                <h2>Study planner</h2>
+            </div>
+
+            <article class="card">
+
+                <!-- Form for adding a study plan -->
+                <form id="plan-form" class="plan-form">
+
+                    <label>
+                        Subject
+                        <input
+                            id="subject-input"
+                            placeholder="e.g. Biology"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Study topic
+                        <input
+                            id="topic-input"
+                            placeholder="e.g. Cell structure"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Date
+                        <input
+                            id="date-input"
+                            type="date"
+                            required
+                        >
+                    </label>
+
+                    <button class="button" type="submit">
+                        Add to planner
+                    </button>
+
+                </form>
+
+                <!-- Study plans will appear here -->
+                <ul id="plan-list" class="item-list"></ul>
+
+            </article>
+
+        </section>
+
+
+        <!-- Daily goals section -->
+        <section id="goals" class="section">
+
+            <div class="section-title">
+                <p class="kicker">YOU'VE GOT THIS</p>
+                <h2>Daily goals</h2>
+            </div>
+
+            <article class="card goal-card">
+
+                <label for="goal-input">
+                    My study goal today (hours)
+                </label>
+
+                <!-- Input for setting the daily study goal -->
+                <div class="goal-entry">
+
+                    <input
+                        id="goal-input"
+                        type="number"
+                        min="0.5"
+                        max="12"
+                        step="0.5"
+                        value="2"
+                    >
+
+                    <button id="save-goal" class="button">
+                        Set goal
+                    </button>
+
+                </div>
+
+                <!-- Displays completed study time -->
+                <p id="goal-text">
+                    You've studied 0 min today.
+                </p>
+
+                <!-- Progress towards the daily goal -->
+                <div class="progress">
+                    <div id="goal-progress"></div>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Motivation section -->
+        <section id="motivation" class="section">
+
+            <div class="section-title">
+                <p class="kicker">A KIND REMINDER</p>
+                <h2>Motivation</h2>
+            </div>
+
+            <!-- Motivational quote -->
+            <article class="card quote-card">
+
+                <p class="quote">
+                    “It always seems impossible until it's done.”
+                </p>
+
+                <p class="quote-author">
+                    — Nelson Mandela
+                </p>
+
+            </article>
+
+            <!-- Study inspiration images -->
+            <div class="photo-grid" aria-label="Study inspiration photos">
+
+                <img src="assets/images/study1.jpg" alt="Study inspiration">
+
+                <img src="assets/images/study2.jpg" alt="Study inspiration">
+
+                <img src="assets/images/study3.jpg" alt="Study inspiration">
+
+                <img src="assets/images/study4.jpg" alt="Study inspiration">
+
+                <img src="assets/images/study5.jpg" alt="Study inspiration">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website footer -->
+    <footer>
+        Made with care, one study session at a time 💜
+    </footer>
+
+
+    <!-- Connect the JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

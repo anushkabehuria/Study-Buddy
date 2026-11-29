@@ -1,0 +1,607 @@
+
+/* =====================================
+   1. COLOUR VARIABLES
+   ===================================== */
+
+:root {
+    --pink: #d8799a;
+    --pink-light: #fff0f5;
+    --purple: #8174bd;
+    --lavender: #f1effb;
+    --ink: #39354b;
+    --muted: #898599;
+    --white: #ffffff;
+}
+
+
+/* =====================================
+   2. BASIC PAGE STYLING
+   ===================================== */
+
+/* Apply box sizing to all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling when clicking navigation links */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+}
+
+/* Main body styling */
+body {
+    margin: 0;
+    color: var(--ink);
+    background: #fffafd;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Keep the same font inside buttons and input fields */
+button,
+input {
+    font: inherit;
+}
+
+/* Show pointer cursor when hovering over buttons */
+button {
+    cursor: pointer;
+}
+
+
+/* =====================================
+   3. TOP NAVIGATION BAR
+   ===================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+    padding: 14px max(5%, calc((100% - 1050px) / 2));
+
+    background: var(--white);
+    border-bottom: 1px solid #f0eaf2;
+}
+
+/* Website logo */
+.logo {
+    color: var(--purple);
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Navigation links */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 19px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* Change link colour when the mouse hovers over it */
+nav a:hover {
+    color: var(--pink);
+}
+
+
+/* =====================================
+   4. MAIN CONTENT
+   ===================================== */
+
+main {
+    width: min(900px, 90%);
+    margin: auto;
+}
+
+
+/* =====================================
+   5. WELCOME SECTION
+   ===================================== */
+
+.welcome {
+    margin: 36px 0 20px;
+    padding: 34px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        120deg,
+        var(--pink-light),
+        var(--lavender)
+    );
+}
+
+.welcome h1 {
+    margin: 5px 0;
+    font-size: clamp(25px, 5vw, 36px);
+}
+
+.welcome p:last-child {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+/* Small heading above section titles */
+.kicker {
+    margin: 0;
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+
+/* =====================================
+   6. COMMON SECTION STYLING
+   ===================================== */
+
+.section {
+    padding-top: 30px;
+    scroll-margin-top: 88px;
+}
+
+.section-title {
+    margin-bottom: 13px;
+}
+
+h2 {
+    margin: 2px 0;
+    font-size: 25px;
+}
+
+h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+
+/* =====================================
+   7. CARDS
+   ===================================== */
+
+.card {
+    padding: 21px;
+    border: 1px solid #f0eaf2;
+    border-radius: 16px;
+
+    background: var(--white);
+    box-shadow: 0 5px 18px #44304b0a;
+}
+
+
+/* =====================================
+   8. DASHBOARD SUMMARY CARDS
+   ===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.stat {
+    display: grid;
+    gap: 5px;
+}
+
+/* Small text inside summary cards */
+.stat span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Main numbers inside summary cards */
+.stat strong {
+    color: var(--purple);
+    font-size: 27px;
+}
+
+.stat small,
+.timer-card small {
+    color: var(--muted);
+}
+
+
+/* =====================================
+   9. ROW AND PROGRESS BAR
+   ===================================== */
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.row span {
+    color: var(--purple);
+    font-weight: bold;
+}
+
+/* Background of the progress bar */
+.progress {
+    height: 11px;
+    margin: 12px 0 5px;
+    overflow: hidden;
+    border-radius: 20px;
+
+    background: var(--lavender);
+}
+
+/* Coloured part showing progress */
+.progress div {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        #ac92d6
+    );
+
+    transition: width .2s;
+}
+
+/* Small descriptions below progress bars */
+.progress-card p,
+.goal-card p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   10. INPUT FORMS AND BUTTONS
+   ===================================== */
+
+.add-form,
+.goal-entry {
+    display: flex;
+    gap: 9px;
+}
+
+/* Common input field styling */
+input {
+    min-width: 0;
+    padding: 11px 12px;
+
+    border: 1px solid #e8e3ed;
+    border-radius: 9px;
+
+    color: var(--ink);
+    background: white;
+}
+
+/* Let the task input use the available space */
+.add-form input {
+    flex: 1;
+}
+
+/* Main button styling */
+.button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 9px;
+
+    color: white;
+    background: var(--purple);
+}
+
+/* Button hover effect */
+.button:hover {
+    background: #6c5fa8;
+}
+
+/* Softer button variation */
+.button.soft {
+    color: var(--purple);
+    background: var(--lavender);
+}
+
+
+/* =====================================
+   11. TASK LIST
+   ===================================== */
+
+.item-list {
+    display: grid;
+    gap: 8px;
+
+    padding: 0;
+    margin: 14px 0 0;
+
+    list-style: none;
+}
+
+/* Individual task item */
+.item-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 12px;
+    border-radius: 9px;
+
+    background: #fff8fb;
+}
+
+/* Task name */
+.item-list li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+/* Appearance of a completed task */
+.item-list li.done span {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+/* Checkbox colour */
+.item-list input[type="checkbox"] {
+    accent-color: var(--purple);
+}
+
+/* Delete button */
+.delete-button {
+    padding: 5px 9px;
+    border: 0;
+    border-radius: 7px;
+
+    color: #a75270;
+    background: var(--pink-light);
+}
+
+
+/* =====================================
+   12. STUDY PLANNER FORM
+   ===================================== */
+
+.plan-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    align-items: end;
+    gap: 10px;
+}
+
+/* Labels and their input fields */
+.plan-form label,
+.goal-card label {
+    display: grid;
+    gap: 6px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.plan-form input {
+    width: 100%;
+}
+
+
+/* =====================================
+   13. POMODORO TIMER
+   ===================================== */
+
+.timer-card {
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        white,
+        var(--lavender)
+    );
+}
+
+.timer-card > p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* Large timer display */
+.timer-display {
+    margin: 5px 0 12px;
+    color: var(--purple);
+
+    font-size: clamp(58px, 12vw, 78px);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* Timer buttons */
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+
+    margin-bottom: 12px;
+}
+
+
+/* =====================================
+   14. DAILY STUDY GOAL
+   ===================================== */
+
+.goal-card {
+    max-width: 600px;
+}
+
+.goal-entry {
+    max-width: 300px;
+    margin-top: 8px;
+}
+
+.goal-entry input {
+    width: 110px;
+}
+
+
+/* =====================================
+   15. MOTIVATIONAL QUOTE
+   ===================================== */
+
+.quote-card {
+    margin-bottom: 14px;
+    text-align: center;
+
+    background: var(--pink-light);
+}
+
+.quote {
+    margin: 0;
+    color: var(--purple);
+
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.quote-author {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   16. IMAGE GALLERY
+   ===================================== */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+/* Images inside the gallery */
+.photo-grid img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* =====================================
+   17. FOOTER
+   ===================================== */
+
+footer {
+    padding: 35px 15px 25px;
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   18. HIDE ELEMENTS VISUALLY
+   ===================================== */
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   19. RESPONSIVE DESIGN - TABLETS
+   ===================================== */
+
+@media (max-width: 700px) {
+
+    /* Stack the logo and navigation vertically */
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 11px 5%;
+    }
+
+    /* Allow navigation links to scroll horizontally */
+    nav {
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 3px;
+    }
+
+    nav a {
+        flex: 0 0 auto;
+    }
+
+    /* Adjust welcome section spacing */
+    .welcome {
+        margin-top: 22px;
+        padding: 25px;
+    }
+
+    /* Display planner form in two columns */
+    .plan-form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =====================================
+   20. RESPONSIVE DESIGN - MOBILE
+   ===================================== */
+
+@media (max-width: 480px) {
+
+    /* Show summary cards one below another */
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduce card padding */
+    .card {
+        padding: 16px;
+    }
+
+    /* Stack task input and button vertically */
+    .add-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    /* Display two images in each row */
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-grid img {
+        height: 145px;
+    }
+
+    /* Hide the last image on very small screens */
+    .photo-grid img:last-child {
+        display: none;
+    }
+
+    /* Display planner form in one column */
+    .plan-form {
+        grid-template-columns: 1fr;
+    }
+}
